@@ -7,7 +7,6 @@ Deterministic, stdlib only, no network, reads no other file.
 """
 
 import os
-import stat
 
 TEXT = "My laptop died mid-save, and the charger is in my other bag, which is in my car, which is at the mechanic's."
 
@@ -18,8 +17,9 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as f:
         f.write(TEXT)
     # The grader collects outputs as another user: leave it world-readable.
+    # NOTE: never chmod /output itself — the grader mounts it root-owned and
+    # chmod on it raises EPERM, failing the run. Only chmod the file we own.
     os.chmod(path, 0o644)
-    os.chmod("/output", 0o755)
 
 
 if __name__ == "__main__":
